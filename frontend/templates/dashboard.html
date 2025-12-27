@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreatWatch - SOC Dashboard</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo">
+                <h1>🛡️ ThreatWatch</h1>
+                <p>Real-time Security Operations Center</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="status-dot active"></span>
+                    <span>System Active</span>
+                </div>
+                <div class="user-info">
+                    <span>👤 OYANOGBEZINA DANIEL</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav>
+                    <a href="#overview" class="nav-item active">
+                        <span>📊</span> Overview
+                    </a>
+                    <a href="#threats" class="nav-item">
+                        <span>⚠️</span> Threats
+                    </a>
+                    <a href="#analytics" class="nav-item">
+                        <span>📈</span> Analytics
+                    </a>
+                    <a href="#alerts" class="nav-item">
+                        <span>🔔</span> Alerts
+                    </a>
+                    <a href="#incidents" class="nav-item">
+                        <span>🚨</span> Incidents
+                    </a>
+                    <a href="#ml-model" class="nav-item">
+                        <span>🤖</span> ML Model
+                    </a>
+                    <a href="#settings" class="nav-item">
+                        <span>⚙️</span> Settings
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Dashboard Content -->
+            <main class="dashboard-main">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: #e74c3c;">⚠️</div>
+                        <div class="kpi-content">
+                            <h3 id="total-events">0</h3>
+                            <p>Total Threats</p>
+                            <span class="kpi-change positive">↑ 12% today</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: #f39c12;">🔥</div>
+                        <div class="kpi-content">
+                            <h3 id="critical-threats">0</h3>
+                            <p>Critical Threats</p>
+                            <span class="kpi-change negative">↑ 5 new</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: #27ae60;">✅</div>
+                        <div class="kpi-content">
+                            <h3 id="blocked-threats">0</h3>
+                            <p>Blocked</p>
+                            <span class="kpi-change positive" id="block-rate">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: #3498db;">📡</div>
+                        <div class="kpi-content">
+                            <h3 id="events-24h">0</h3>
+                            <p>Last 24 Hours</p>
+                            <span class="kpi-change">Real-time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Threat Timeline</h3>
+                            <select id="timeline-range">
+                                <option value="24">Last 24 Hours</option>
+                                <option value="48">Last 48 Hours</option>
+                                <option value="168">Last Week</option>
+                            </select>
+                        </div>
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Severity Distribution</h3>
+                        </div>
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Threat Feed & Geo Map -->
+                <div class="feed-geo-row">
+                    <div class="threat-feed-card">
+                        <div class="card-header">
+                            <h3>🔴 Live Threat Feed</h3>
+                            <button id="pauseFeed" class="btn-small">⏸️ Pause</button>
+                        </div>
+                        <div id="threatFeed" class="threat-feed"></div>
+                    </div>
+
+                    <div class="geo-map-card">
+                        <div class="card-header">
+                            <h3>🌍 Geographic Distribution</h3>
+                        </div>
+                        <div id="geoMap" class="geo-map"></div>
+                    </div>
+                </div>
+
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <div class="card-header">
+                        <h3>🎮 Control Panel</h3>
+                    </div>
+                    <div class="control-grid">
+                        <button class="control-btn" onclick="generateBatchData()">
+                            📦 Generate Batch Data
+                        </button>
+                        <button class="control-btn" onclick="startContinuous()">
+                            ▶️ Start Continuous Feed
+                        </button>
+                        <button class="control-btn" onclick="trainMLModel()">
+                            🤖 Train ML Model
+                        </button>
+                        <button class="control-btn" onclick="exportData()">
+                            💾 Export Data
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Data
+*.log
+*.db
+*.sqlite
+data/downloads/
+
+# ML Models
+*.pkl
+*.h5
+
+# Environment
+.env
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
