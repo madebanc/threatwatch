@@ -64,6 +64,7 @@ sudo systemctl start redis-server
 python3 run.py
 Access Dashboard
 Open browser: http://localhost:5000
+
 📊 Generating Sample Data
 Option 1: Continuous Stream
 # Terminal 1: Run ThreatWatch
@@ -83,6 +84,7 @@ Real-time charts updating automatically
 ML anomaly detection alerts
 Geographic threat distribution
 Automated security alerts
+
 🏗️ Architecture
 Data Flow
 Log Sources → Parser → Enricher → ML Detector → Database
@@ -116,6 +118,7 @@ Interactive visualizations
 Alert management
 Incident response workflow
 Executive reporting
+
 🤖 Machine Learning
 Anomaly Detection
 ThreatWatch uses Isolation Forest algorithm to detect anomalous security events:
@@ -131,6 +134,7 @@ Extract relevant features
 Normalize data with StandardScaler
 Train Isolation Forest classifier
 Save model to disk for persistence
+
 📡 API Endpoints
 Events
 POST /api/events/ingest - Ingest security event
@@ -147,6 +151,7 @@ GET /api/alerts/ - List alerts
 PATCH /api/alerts/<id> - Update alert
 POST /api/alerts/incidents - Create incident
 GET /api/alerts/incidents - List incidents
+
 🔐 Security Features
 Threat Intelligence
 IP Reputation: AbuseIPDB API integration
@@ -192,6 +197,7 @@ LOG_WATCH_PATHS = [
     '/var/log/apache2/*.log',  # Web server
     '/var/log/syslog',         # System logs
 ]
+
 🎓 Skills Demonstrated
 Technical Skills
 Real-time systems (WebSocket, event streaming)
@@ -207,6 +213,7 @@ Behavioral analytics
 Incident response workflows
 Log analysis and forensics
 Alert management and triage
+
 💼 Business Value
 For Organizations
 Cost Savings: Reduces SOC analyst workload by 60%
@@ -229,6 +236,7 @@ $15K
 Total ROI
 
 $97K
+
 🔮 Future Enhancements
 [ ] SIEM integration (Splunk, ELK)
 [ ] Automated playbook execution
@@ -238,11 +246,13 @@ $97K
 [ ] Mobile app for alerts
 [ ] Multi-tenant support
 [ ] Deep learning models
+
 📞 Contact
 OYANOGBEZINA DANIEL
 GitHub: @YOUR-USERNAME
-LinkedIn: Your Profile
-Email: your.email@example.com
+LinkedIn: https://linkedin.com/in/oyanogbezina-daniel-madebank
+Email: oyano.daniel@yahoo.com
+
 🙏 Acknowledgments
 Flask-SocketIO - Real-time communication
 scikit-learn - Machine learning
